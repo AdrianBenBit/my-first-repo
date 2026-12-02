@@ -1,20 +1,7 @@
-## Etapa de compilacion
-FROM node:27.0.0-alpha.0.2.0-alpine3.23 AS build
+FROM python:3.12-slim
 
 WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci
 
-COPY tsconfig.json ./
-COPY src ./src
-RUN npm run build
+COPY app.py .
 
-## Etapa de Construccion
-FROM node:27.0.0-alpha.0.2.0-alpine3.23 AS runtime
-
-WORKDIR /app
-ENV NODE_ENV=production
-COPY --from=build /app/dist ./dist
-
-## Etapa de runtime
-CMD ["node", "dist/index.js"]
+CMD ["python", "app.py"]
