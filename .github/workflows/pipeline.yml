@@ -25,3 +25,12 @@ jobs:
       - name: Validar aplicación
         run: |
           python -m py_compile app.py
+      
+      - name: Docker Login
+        run: docker login -u adrianbenbit -p ${{ secrets.DOCKERHUB_PAT }}
+
+      - name: Build Docker image
+        run: docker build -t adrianbenbit/repo-py:${{ github.run_id }} .
+
+      - name: Push Docker image
+        run: docker push adrianbenbit/repo-py:${{ github.run_id }}
