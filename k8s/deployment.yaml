@@ -15,6 +15,13 @@ spec:
     spec:
       containers:
       - name: repo-py
-        image: adrianbenbit/repo-py:${{ github.run_id }}
+        image: adrianbenbit/repo-py:47962031903
         ports:
         - containerPort: 5000
+        resources:
+          requests:
+            cpu: "500m"
+            memory: "1Gi"
+          limits:
+            cpu: "1000m"
+            memory: "2Gi"
