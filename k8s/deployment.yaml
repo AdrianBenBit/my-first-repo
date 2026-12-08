@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: repo-py
-        image: adrianbenbit/repo-py:47962031903
+        image: adrianbenbit/repo-py:47967317791
         ports:
         - containerPort: 5000
         resources:
