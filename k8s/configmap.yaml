@@ -4,5 +4,5 @@ metadata:
   name: repo-py
   namespace: adrianbenbit-dev
 data:
-  APP_NAME: "mi-segunda-app"
+  APP_NAME: "repo-py"
   APP_ENV: "development"
