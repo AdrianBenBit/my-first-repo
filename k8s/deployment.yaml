@@ -4,7 +4,7 @@ metadata:
   name: repo-py
   namespace: adrianbenbit-dev
 spec:
-  replicas: 1
+  replicas: 5
   selector:
     matchLabels:
       app: repo-py
